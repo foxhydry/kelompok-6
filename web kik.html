@@ -1,0 +1,1055 @@
+<!doctype html>
+<html lang="id">
+     <head>
+          <meta charset="UTF-8" />
+          <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+          <title>Mie Pedas Srepet — Rasanya Nagih Bikin Ketagihan</title>
+          <link rel="preconnect" href="https://fonts.googleapis.com" />
+          <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+          <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+          <style>
+               :root {
+                    --red-dark: #7a0909;
+                    --red-main: #a31212;
+                    --red-bright: #d92626;
+                    --amber: #f5a623;
+                    --amber-light: #ffe0a3;
+                    --cream: #fff9f3;
+                    --white: #ffffff;
+                    --text-dark: #1f1a17;
+                    --text-muted: #5c514a;
+                    --shadow: 0 12px 30px rgba(122, 9, 9, 0.12);
+                    --radius: 16px;
+               }
+
+               * {
+                    margin: 0;
+                    padding: 0;
+                    box-sizing: border-box;
+               }
+
+               html {
+                    scroll-behavior: smooth;
+               }
+
+               body {
+                    font-family: "Plus Jakarta Sans", sans-serif;
+                    background-color: var(--cream);
+                    color: var(--text-dark);
+                    line-height: 1.6;
+               }
+
+               /* Navbar */
+               header {
+                    position: sticky;
+                    top: 0;
+                    z-index: 1000;
+                    background: rgba(122, 9, 9, 0.96);
+                    backdrop-filter: blur(8px);
+                    border-bottom: 2px solid rgba(245, 166, 35, 0.35);
+               }
+
+               .nav-container {
+                    max-width: 1160px;
+                    margin: auto;
+                    padding: 12px 20px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+               }
+
+               .brand {
+                    display: flex;
+                    align-items: center;
+                    gap: 12px;
+                    text-decoration: none;
+                    color: var(--white);
+               }
+
+               .brand img {
+                    width: 46px;
+                    height: 46px;
+                    border-radius: 50%;
+                    object-fit: cover;
+                    border: 2px solid var(--amber);
+                    background: var(--red-dark);
+               }
+
+               .brand-text {
+                    font-family: "Bebas Neue", sans-serif;
+                    font-size: 1.65rem;
+                    letter-spacing: 1px;
+                    color: var(--amber-light);
+               }
+
+               nav ul {
+                    display: flex;
+                    list-style: none;
+                    gap: 24px;
+                    align-items: center;
+               }
+
+               nav a {
+                    color: var(--white);
+                    text-decoration: none;
+                    font-weight: 600;
+                    font-size: 0.95rem;
+                    transition: color 0.2s;
+               }
+
+               nav a:hover {
+                    color: var(--amber);
+               }
+
+               .btn-nav {
+                    background: var(--amber);
+                    color: var(--red-dark) !important;
+                    padding: 9px 18px;
+                    border-radius: 999px;
+                    font-weight: 700 !important;
+               }
+
+               .btn-nav:hover {
+                    background: var(--amber-light);
+               }
+
+               .menu-toggle {
+                    display: none;
+                    background: none;
+                    border: none;
+                    color: var(--white);
+                    font-size: 1.8rem;
+                    cursor: pointer;
+               }
+
+               /* Hero Section */
+               .hero {
+                    background: radial-gradient(circle at top right, #b91c1c, var(--red-dark) 70%);
+                    color: var(--white);
+                    padding: 70px 20px 80px;
+                    overflow: hidden;
+               }
+
+               .hero-inner {
+                    max-width: 1160px;
+                    margin: auto;
+                    display: grid;
+                    grid-template-columns: 1.1fr 0.9fr;
+                    gap: 48px;
+                    align-items: center;
+               }
+
+               .badge {
+                    display: inline-block;
+                    background: rgba(245, 166, 35, 0.2);
+                    border: 1px solid var(--amber);
+                    color: var(--amber-light);
+                    padding: 6px 14px;
+                    border-radius: 999px;
+                    font-size: 0.85rem;
+                    font-weight: 700;
+                    margin-bottom: 18px;
+               }
+
+               .hero h1 {
+                    font-family: "Bebas Neue", sans-serif;
+                    font-size: clamp(3rem, 6vw, 4.7rem);
+                    line-height: 1.02;
+                    letter-spacing: 1.5px;
+                    margin-bottom: 14px;
+               }
+
+               .hero h1 span {
+                    color: var(--amber);
+               }
+
+               .tagline {
+                    font-size: 1.2rem;
+                    font-weight: 700;
+                    color: var(--amber-light);
+                    margin-bottom: 14px;
+               }
+
+               .hero p {
+                    color: #f3e5e5;
+                    max-width: 540px;
+                    margin-bottom: 28px;
+               }
+
+               .hero-actions {
+                    display: flex;
+                    flex-wrap: wrap;
+                    gap: 14px;
+               }
+
+               .btn {
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    gap: 8px;
+                    padding: 14px 26px;
+                    border-radius: 12px;
+                    font-weight: 700;
+                    text-decoration: none;
+                    cursor: pointer;
+                    border: none;
+                    font-size: 1rem;
+                    transition:
+                         transform 0.2s,
+                         box-shadow 0.2s;
+               }
+
+               .btn:hover {
+                    transform: translateY(-2px);
+               }
+
+               .btn-primary {
+                    background: var(--amber);
+                    color: var(--red-dark);
+                    box-shadow: 0 8px 20px rgba(245, 166, 35, 0.35);
+               }
+
+               .btn-outline {
+                    background: transparent;
+                    color: var(--white);
+                    border: 2px solid rgba(255, 255, 255, 0.5);
+               }
+
+               .hero-visual {
+                    position: relative;
+                    display: flex;
+                    justify-content: center;
+               }
+
+               .product-frame {
+                    position: relative;
+                    width: 100%;
+                    max-width: 440px;
+                    border-radius: 24px;
+                    overflow: hidden;
+                    border: 4px solid var(--amber);
+                    box-shadow: 0 24px 50px rgba(0, 0, 0, 0.4);
+                    background: #2b0909;
+               }
+
+               .product-frame img.main-photo {
+                    width: 100%;
+                    height: 360px;
+                    object-fit: cover;
+                    display: block;
+               }
+
+               .floating-logo {
+                    position: absolute;
+                    bottom: -18px;
+                    right: -18px;
+                    width: 115px;
+                    height: 115px;
+                    border-radius: 50%;
+                    border: 4px solid var(--white);
+                    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+                    object-fit: cover;
+                    background: var(--red-dark);
+               }
+
+               /* Section General */
+               section {
+                    padding: 76px 20px;
+               }
+
+               .container {
+                    max-width: 1160px;
+                    margin: auto;
+               }
+
+               .section-header {
+                    text-align: center;
+                    max-width: 680px;
+                    margin: 0 auto 48px;
+               }
+
+               .section-header small {
+                    color: var(--red-bright);
+                    font-weight: 800;
+                    text-transform: uppercase;
+                    letter-spacing: 1.5px;
+                    font-size: 0.85rem;
+               }
+
+               .section-header h2 {
+                    font-family: "Bebas Neue", sans-serif;
+                    font-size: clamp(2.2rem, 4vw, 3rem);
+                    color: var(--red-dark);
+                    margin: 6px 0 10px;
+                    letter-spacing: 0.8px;
+               }
+
+               .section-header p {
+                    color: var(--text-muted);
+               }
+
+               /* Features / Keunggulan */
+               .grid-3 {
+                    display: grid;
+                    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+                    gap: 24px;
+               }
+
+               .card {
+                    background: var(--white);
+                    border-radius: var(--radius);
+                    padding: 28px;
+                    box-shadow: var(--shadow);
+                    border: 1px solid rgba(163, 18, 18, 0.08);
+               }
+
+               .icon-box {
+                    width: 52px;
+                    height: 52px;
+                    border-radius: 12px;
+                    background: #fde8e8;
+                    color: var(--red-main);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 1.6rem;
+                    margin-bottom: 16px;
+               }
+
+               .card h3 {
+                    font-size: 1.2rem;
+                    margin-bottom: 10px;
+                    color: var(--red-dark);
+               }
+
+               .card p {
+                    color: var(--text-muted);
+                    font-size: 0.95rem;
+               }
+
+               /* About & Vision Mission */
+               .about-section {
+                    background: #fff3e6;
+               }
+
+               .about-grid {
+                    display: grid;
+                    grid-template-columns: 1fr 1fr;
+                    gap: 32px;
+                    align-items: start;
+               }
+
+               .vision-box {
+                    background: var(--red-dark);
+                    color: var(--white);
+                    padding: 32px;
+                    border-radius: var(--radius);
+               }
+
+               .vision-box h3 {
+                    color: var(--amber);
+                    font-family: "Bebas Neue", sans-serif;
+                    font-size: 1.8rem;
+                    margin-bottom: 10px;
+               }
+
+               .mission-list {
+                    list-style: none;
+                    margin-top: 16px;
+                    display: grid;
+                    gap: 12px;
+               }
+
+               .mission-list li {
+                    display: flex;
+                    gap: 10px;
+                    align-items: flex-start;
+                    background: rgba(255, 255, 255, 0.08);
+                    padding: 12px 14px;
+                    border-radius: 10px;
+                    font-size: 0.95rem;
+               }
+
+               /* Interactive Menu & Order Builder */
+               .order-layout {
+                    display: grid;
+                    grid-template-columns: 1.2fr 0.8fr;
+                    gap: 32px;
+                    align-items: start;
+               }
+
+               .menu-box {
+                    background: var(--white);
+                    padding: 30px;
+                    border-radius: var(--radius);
+                    box-shadow: var(--shadow);
+               }
+
+               .step-title {
+                    font-weight: 800;
+                    color: var(--red-dark);
+                    margin: 22px 0 12px;
+                    font-size: 1.05rem;
+                    display: flex;
+                    align-items: center;
+                    gap: 8px;
+               }
+
+               .step-title:first-child {
+                    margin-top: 0;
+               }
+
+               .option-grid {
+                    display: grid;
+                    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+                    gap: 12px;
+               }
+
+               .option-item {
+                    border: 2px solid #ecdcd2;
+                    border-radius: 12px;
+                    padding: 12px;
+                    cursor: pointer;
+                    transition: all 0.2s;
+                    user-select: none;
+                    display: flex;
+                    flex-direction: column;
+                    gap: 4px;
+               }
+
+               .option-item input {
+                    display: none;
+               }
+
+               .option-item.active {
+                    border-color: var(--red-main);
+                    background: #fff1f1;
+               }
+
+               .option-name {
+                    font-weight: 700;
+                    font-size: 0.95rem;
+               }
+
+               .option-price {
+                    font-size: 0.85rem;
+                    color: var(--red-main);
+                    font-weight: 600;
+               }
+
+               .summary-box {
+                    background: var(--red-dark);
+                    color: var(--white);
+                    padding: 30px;
+                    border-radius: var(--radius);
+                    position: sticky;
+                    top: 90px;
+                    box-shadow: var(--shadow);
+               }
+
+               .summary-box h3 {
+                    font-family: "Bebas Neue", sans-serif;
+                    font-size: 2rem;
+                    color: var(--amber);
+                    margin-bottom: 14px;
+               }
+
+               .summary-row {
+                    display: flex;
+                    justify-content: space-between;
+                    padding: 10px 0;
+                    border-bottom: 1px dashed rgba(255, 255, 255, 0.2);
+                    font-size: 0.95rem;
+               }
+
+               .summary-total {
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    margin: 18px 0 20px;
+                    font-size: 1.25rem;
+                    font-weight: 800;
+                    color: var(--amber-light);
+               }
+
+               .qty-control {
+                    display: flex;
+                    align-items: center;
+                    gap: 12px;
+                    margin-top: 8px;
+               }
+
+               .qty-btn {
+                    width: 34px;
+                    height: 34px;
+                    border-radius: 8px;
+                    border: none;
+                    background: var(--amber);
+                    color: var(--red-dark);
+                    font-weight: 800;
+                    font-size: 1.1rem;
+                    cursor: pointer;
+               }
+
+               .input-field {
+                    width: 100%;
+                    padding: 11px 14px;
+                    border-radius: 10px;
+                    border: 1px solid rgba(255, 255, 255, 0.25);
+                    background: rgba(255, 255, 255, 0.1);
+                    color: var(--white);
+                    font-family: inherit;
+                    margin-bottom: 14px;
+               }
+
+               .input-field::placeholder {
+                    color: rgba(255, 255, 255, 0.65);
+               }
+
+               /* Location & Schedule */
+               .location-grid {
+                    display: grid;
+                    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+                    gap: 24px;
+               }
+
+               .loc-card {
+                    background: var(--white);
+                    border-left: 6px solid var(--red-main);
+                    padding: 26px;
+                    border-radius: 14px;
+                    box-shadow: var(--shadow);
+               }
+
+               .loc-tag {
+                    display: inline-block;
+                    background: var(--amber-light);
+                    color: var(--red-dark);
+                    font-weight: 800;
+                    font-size: 0.78rem;
+                    padding: 4px 10px;
+                    border-radius: 6px;
+                    margin-bottom: 10px;
+               }
+
+               /* Team Section */
+               .team-section {
+                    background: #fff3e6;
+               }
+
+               .team-grid {
+                    display: grid;
+                    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+                    gap: 20px;
+               }
+
+               .team-card {
+                    background: var(--white);
+                    border-radius: 16px;
+                    padding: 24px 18px;
+                    text-align: center;
+                    box-shadow: var(--shadow);
+               }
+
+               .avatar {
+                    width: 64px;
+                    height: 64px;
+                    border-radius: 50%;
+                    background: linear-gradient(135deg, var(--red-main), var(--amber));
+                    color: var(--white);
+                    font-weight: 800;
+                    font-size: 1.3rem;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    margin: 0 auto 14px;
+               }
+
+               .role-badge {
+                    display: inline-block;
+                    margin-top: 6px;
+                    padding: 4px 12px;
+                    border-radius: 999px;
+                    background: #fde8e8;
+                    color: var(--red-main);
+                    font-size: 0.8rem;
+                    font-weight: 700;
+               }
+
+               /* Footer */
+               footer {
+                    background: #1a0707;
+                    color: #e6d5d5;
+                    padding: 50px 20px 26px;
+               }
+
+               .footer-inner {
+                    max-width: 1160px;
+                    margin: auto;
+                    display: grid;
+                    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+                    gap: 32px;
+                    padding-bottom: 32px;
+                    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+               }
+
+               footer h4 {
+                    color: var(--amber);
+                    margin-bottom: 12px;
+                    font-size: 1.1rem;
+               }
+
+               footer p,
+               footer a {
+                    font-size: 0.92rem;
+                    color: #d6c3c3;
+                    text-decoration: none;
+               }
+
+               .copyright {
+                    text-align: center;
+                    padding-top: 22px;
+                    font-size: 0.85rem;
+                    color: #a69191;
+               }
+
+               /* Responsive */
+               @media (max-width: 900px) {
+                    .hero-inner,
+                    .about-grid,
+                    .order-layout {
+                         grid-template-columns: 1fr;
+                    }
+
+                    .floating-logo {
+                         right: 10px;
+                         bottom: 10px;
+                         width: 90px;
+                         height: 90px;
+                    }
+
+                    nav ul {
+                         display: none;
+                         position: absolute;
+                         top: 72px;
+                         left: 0;
+                         right: 0;
+                         background: var(--red-dark);
+                         flex-direction: column;
+                         padding: 20px;
+                         gap: 16px;
+                    }
+
+                    nav ul.open {
+                         display: flex;
+                    }
+
+                    .menu-toggle {
+                         display: block;
+                    }
+               }
+          </style>
+     </head>
+     <body>
+          <!-- Navbar -->
+          <header>
+               <div class="nav-container">
+                    <a href="#beranda" class="brand">
+                         <img src="logo.jpg" alt="Logo Mie Pedas Srepet" onerror="this.style.display = 'none'" />
+                         <span class="brand-text">MIE PEDAS SREPET</span>
+                    </a>
+
+                    <button class="menu-toggle" id="menuToggle" aria-label="Buka Menu">☰</button>
+
+                    <nav>
+                         <ul id="navMenu">
+                              <li><a href="#beranda">Beranda</a></li>
+                              <li><a href="#tentang">Tentang Kami</a></li>
+                              <li><a href="#pesan">Menu & Pesan</a></li>
+                              <li><a href="#lokasi">Lokasi</a></li>
+                              <li><a href="#tim">Tim Kami</a></li>
+                              <li><a href="#pesan" class="btn-nav">Order Sekarang</a></li>
+                         </ul>
+                    </nav>
+               </div>
+          </header>
+
+          <!-- Hero Section -->
+          <section class="hero" id="beranda">
+               <div class="hero-inner">
+                    <div>
+                         <span class="badge">🔥 Kuliner Pelajar Surabaya • Halal & Higienis</span>
+                         <h1>MIE PEDAS <span>SREPET</span></h1>
+                         <p class="tagline">“Rasanya Nagih Bikin Ketagihan”</p>
+                         <p>Mie kuning kenyal dengan racikan bumbu gurih pedas rahasia khas Srepet. Dilengkapi taburan ayam cincang halus, minyak pangsit autentik, kuah terpisah, dan pilihan topping favorit yang pas di kantong pelajar!</p>
+                         <div class="hero-actions">
+                              <a href="#pesan" class="btn btn-primary">🍜 Rakit Pesananmu</a>
+                              <a href="#lokasi" class="btn btn-outline">📍 Cek Lokasi CFD & Sekolah</a>
+                         </div>
+                    </div>
+
+                    <div class="hero-visual">
+                         <div class="product-frame">
+                              <img src="WhatsApp Image 2026-12-04 at 06.30.25.jpeg" alt="Seporsi Mie Pedas Srepet dengan ayam cincang dan pentol" class="main-photo" />
+                         </div>
+                         <img src="WhatsApp Image 2026-11-20 at 20.17.17.jpeg" alt="Logo Mie Pedas Srepet" class="floating-logo" />
+                    </div>
+               </div>
+          </section>
+
+          <!-- Keunggulan Produk -->
+          <section>
+               <div class="container">
+                    <div class="section-header">
+                         <small>Kenapa Harus Srepet?</small>
+                         <h2>Keunggulan Mie Pedas Srepet</h2>
+                         <p>Dibuat dengan penuh perhatian oleh siswa-siswi Teknik Komputer dan Jaringan SMK Ketintang Surabaya.</p>
+                    </div>
+
+                    <div class="grid-3">
+                         <div class="card">
+                              <div class="icon-box">🌶️</div>
+                              <h3>Bumbu Racikan Rahasia</h3>
+                              <p>Bukan mie instan biasa! Kami menggunakan mie kuning berkualitas yang diracik dengan minyak pangsit bawang, kecap asin, merica, dan sambal pedas berlevel.</p>
+                         </div>
+                         <div class="card">
+                              <div class="icon-box">💸</div>
+                              <h3>Harga Ramah Pelajar</h3>
+                              <p>Cita rasa premium dengan porsi mengenyangkan dan topping melimpah, tetap dijual dengan harga yang sangat terjangkau untuk pelajar dan mahasiswa.</p>
+                         </div>
+                         <div class="card">
+                              <div class="icon-box">🥣</div>
+                              <h3>Kemasan Higienis & Praktis</h3>
+                              <p>Disajikan menggunakan <em>paper bowl</em> kekinian yang kokoh, ramah lingkungan, tidak mudah tumpah, serta dilengkapi mangkok kecil terpisah untuk kuah.</p>
+                         </div>
+                    </div>
+               </div>
+          </section>
+
+          <!-- Tentang Kami, Visi & Misi -->
+          <section class="about-section" id="tentang">
+               <div class="container">
+                    <div class="about-grid">
+                         <div>
+                              <div class="section-header" style="text-align: left; margin-bottom: 24px">
+                                   <small>Tentang Bisnis Kami</small>
+                                   <h2>Kualitas Rasa & Kebersihan Utama</h2>
+                                   <p>
+                                        <strong>Mie Pedas Srepet</strong> hadir melihat tingginya minat pelajar dan masyarakat Surabaya terhadap kuliner mie pedas kekinian. Usaha ini menjadi sarana nyata implementasi jiwa kewirausahaan
+                                        sekaligus menghadirkan jajanan yang aman dan halal.
+                                   </p>
+                              </div>
+
+                              <div class="card">
+                                   <h3>Proses Penyajian Fresh</h3>
+                                   <p>
+                                        Mie direbus hingga matang sempurna, ditiriskan, lalu diaduk merata bersama minyak pangsit bawang dan bumbu racikan. Disajikan hangat dengan taburan bawang goreng, daun bawang, irisan timun segar, ayam
+                                        cincang, kerupuk pangsit, serta kuah gurih terpisah.
+                                   </p>
+                              </div>
+                         </div>
+
+                         <div class="vision-box">
+                              <h3>Visi Perusahaan</h3>
+                              <p>Menjadi usaha kuliner pilihan utama bagi kalangan pelajar dan masyarakat yang menyajikan produk berkualitas tinggi dengan cita rasa khas yang unik, higienis, dan terjangkau.</p>
+
+                              <h3 style="margin-top: 24px">Misi Kami</h3>
+                              <ul class="mission-list">
+                                   <li><span>✅</span> Menggunakan bahan baku pilihan yang berkualitas, halal, dan aman dikonsumsi.</li>
+                                   <li><span>✅</span> Terus berinovasi dalam varian rasa, level kepedasan, dan kemasan produk agar menarik minat konsumen.</li>
+                                   <li><span>✅</span> Membangun brand lokal anak muda Surabaya yang populer dan mampu bersaing di pasar kuliner.</li>
+                              </ul>
+                         </div>
+                    </div>
+               </div>
+          </section>
+
+          <!-- Menu & Kalkulator Pesanan -->
+          <section id="pesan">
+               <div class="container">
+                    <div class="section-header">
+                         <small>Menu & Pemesanan</small>
+                         <h2>Racik Mie Pedas Srepetmu</h2>
+                         <p>Pilih level pedas dan topping favoritmu, lalu kirim pesanan langsung lewat WhatsApp.</p>
+                    </div>
+
+                    <div class="order-layout">
+                         <div class="menu-box">
+                              <div class="step-title">1. Menu Utama (Sudah termasuk Ayam Cincang, Pangsit & Kuah)</div>
+                              <div class="option-grid">
+                                   <label class="option-item active" onclick="selectBase(this, 'Mie Pedas Srepet Original', 12000)">
+                                        <input type="radio" name="base" checked />
+                                        <span class="option-name">Mie Srepet Original</span>
+                                        <span class="option-price">Rp 12.000</span>
+                                   </label>
+                                   <label class="option-item" onclick="selectBase(this, 'Mie Pedas Srepet Jumbo', 15000)">
+                                        <input type="radio" name="base" />
+                                        <span class="option-name">Mie Srepet Jumbo</span>
+                                        <span class="option-price">Rp 15.000</span>
+                                   </label>
+                              </div>
+
+                              <div class="step-title">2. Pilih Level Kepedasan</div>
+                              <div class="option-grid" id="levelGrid">
+                                   <label class="option-item" onclick="selectLevel(this, 'Level 1 (Santai)')">
+                                        <span class="option-name">🌶️ Level 1</span>
+                                        <span class="option-price">Pedas Santai</span>
+                                   </label>
+                                   <label class="option-item active" onclick="selectLevel(this, 'Level 2 (Nagih)')">
+                                        <span class="option-name">🌶️🌶️ Level 2</span>
+                                        <span class="option-price">Pedas Nagih</span>
+                                   </label>
+                                   <label class="option-item" onclick="selectLevel(this, 'Level 3 (Srepet)')">
+                                        <span class="option-name">🔥 Level 3</span>
+                                        <span class="option-price">Pedas Srepet</span>
+                                   </label>
+                                   <label class="option-item" onclick="selectLevel(this, 'Level 4 (Ekstra)')">
+                                        <span class="option-name">🔥🔥 Level 4</span>
+                                        <span class="option-price">Ekstra Pedas</span>
+                                   </label>
+                              </div>
+
+                              <div class="step-title">3. Tambah Topping Pelengkap (Bisa pilih lebih dari satu)</div>
+                              <div class="option-grid">
+                                   <label class="option-item" onclick="toggleTopping(this, 'Pentol (2 pcs)', 3000)">
+                                        <span class="option-name">🥟 Pentol</span>
+                                        <span class="option-price">+ Rp 3.000</span>
+                                   </label>
+                                   <label class="option-item" onclick="toggleTopping(this, 'Siomay', 3000)">
+                                        <span class="option-name">🍥 Siomay</span>
+                                        <span class="option-price">+ Rp 3.000</span>
+                                   </label>
+                                   <label class="option-item" onclick="toggleTopping(this, 'Jamur Crispy', 2500)">
+                                        <span class="option-name">🍄 Jamur</span>
+                                        <span class="option-price">+ Rp 2.500</span>
+                                   </label>
+                                   <label class="option-item" onclick="toggleTopping(this, 'Ekstra Pangsit', 2000)">
+                                        <span class="option-name">🥠 Pangsit Goreng</span>
+                                        <span class="option-price">+ Rp 2.000</span>
+                                   </label>
+                                   <label class="option-item" onclick="toggleTopping(this, 'Keju Parut', 3000)">
+                                        <span class="option-name">🧀 Keju (Opsional)</span>
+                                        <span class="option-price">+ Rp 3.000</span>
+                                   </label>
+                              </div>
+                         </div>
+
+                         <!-- Order Summary -->
+                         <div class="summary-box">
+                              <h3>Ringkasan Pesanan</h3>
+
+                              <div class="summary-row">
+                                   <span>Menu</span>
+                                   <strong id="sumBase">Mie Pedas Srepet Original</strong>
+                              </div>
+                              <div class="summary-row">
+                                   <span>Level</span>
+                                   <strong id="sumLevel">Level 2 (Nagih)</strong>
+                              </div>
+                              <div class="summary-row">
+                                   <span>Topping Tambahan</span>
+                                   <strong id="sumToppings" style="text-align: right; max-width: 170px">Tidak ada</strong>
+                              </div>
+                              <div class="summary-row" style="align-items: center">
+                                   <span>Jumlah Porsi</span>
+                                   <div class="qty-control">
+                                        <button class="qty-btn" onclick="changeQty(-1)">-</button>
+                                        <strong id="sumQty">1</strong>
+                                        <button class="qty-btn" onclick="changeQty(1)">+</button>
+                                   </div>
+                              </div>
+
+                              <div class="summary-total">
+                                   <span>Total Bayar</span>
+                                   <span id="sumTotal">Rp 12.000</span>
+                              </div>
+
+                              <input type="text" id="custName" class="input-field" placeholder="Nama Pemesan (cth: Andi - X TKJ)" />
+                              <input type="text" id="custNote" class="input-field" placeholder="Lokasi ambil: SMK Ketintang / CFD Darmo" />
+
+                              <button class="btn btn-primary" style="width: 100%" onclick="orderViaWA()">💬 Pesan via WhatsApp</button>
+                         </div>
+                    </div>
+               </div>
+          </section>
+
+          <!-- Lokasi & Jadwal -->
+          <section class="about-section" id="lokasi">
+               <div class="container">
+                    <div class="section-header">
+                         <small>Temukan Kami</small>
+                         <h2>Lokasi & Jadwal Berjualan</h2>
+                         <p>Siap melayani pecinta pedas baik di lingkungan sekolah maupun saat akhir pekan di pusat kota Surabaya.</p>
+                    </div>
+
+                    <div class="location-grid">
+                         <div class="loc-card">
+                              <span class="loc-tag">SENIN – SABTU (HARI BIASA)</span>
+                              <h3>Area SMK Ketintang Surabaya</h3>
+                              <p style="margin-top: 8px; color: var(--text-muted)">
+                                   Jl. Ketintang 147–151, Surabaya.<br />
+                                   Praktis dinikmati siswa, guru, dan masyarakat sekitar saat jam istirahat maupun pulang sekolah.
+                              </p>
+                         </div>
+                         <div class="loc-card">
+                              <span class="loc-tag">MINGGU PAGI (AKHIR PEKAN)</span>
+                              <h3>Car Free Day (CFD) Surabaya</h3>
+                              <p style="margin-top: 8px; color: var(--text-muted)">
+                                   Area Jl. Raya Darmo / Jl. Tunjungan, Surabaya.<br />
+                                   Cocok untuk wisata kuliner pagi (<em>culinary hunting</em>) setelah olahraga bersama teman dan keluarga.
+                              </p>
+                         </div>
+                    </div>
+               </div>
+          </section>
+
+          <!-- Struktur Organisasi / Tim -->
+          <section class="team-section" id="tim" style="background: var(--cream)">
+               <div class="container">
+                    <div class="section-header">
+                         <small>Struktur Organisasi</small>
+                         <h2>Tim Hebat Mie Pedas Srepet</h2>
+                         <p>Siswa-siswi Teknik Komputer dan Jaringan (TKJ) SMK Ketintang Surabaya.</p>
+                    </div>
+
+                    <div class="team-grid">
+                         <div class="team-card">
+                              <div class="avatar">MD</div>
+                              <h4>M. Dennis H.</h4>
+                              <span class="role-badge">Owner</span>
+                         </div>
+                         <div class="team-card">
+                              <div class="avatar">DF</div>
+                              <h4>M. Defrian F.</h4>
+                              <span class="role-badge">Divisi Keuangan</span>
+                         </div>
+                         <div class="team-card">
+                              <div class="avatar">NM</div>
+                              <h4>Nizar Maulana G. R.</h4>
+                              <span class="role-badge">Divisi Pemasaran</span>
+                         </div>
+                         <div class="team-card">
+                              <div class="avatar">FH</div>
+                              <h4>M. Fadhiel H.</h4>
+                              <span class="role-badge">Divisi Produksi</span>
+                         </div>
+                         <div class="team-card">
+                              <div class="avatar">NI</div>
+                              <h4>M. Najwi Ilham</h4>
+                              <span class="role-badge">Divisi Produksi</span>
+                         </div>
+                         <div class="team-card">
+                              <div class="avatar">RF</div>
+                              <h4>Reyza Fajar R.</h4>
+                              <span class="role-badge">Divisi Administrasi</span>
+                         </div>
+                    </div>
+               </div>
+          </section>
+
+          <!-- Footer -->
+          <footer>
+               <div class="footer-inner">
+                    <div>
+                         <h4>Mie Pedas Srepet</h4>
+                         <p>Kuliner mie pedas kekinian dengan bumbu racikan gurih pedas khas, higienis, dan terjangkau untuk pelajar Surabaya.</p>
+                    </div>
+                    <div>
+                         <h4>Kontak & Pemesanan</h4>
+                         <p>WhatsApp: <a href="https://wa.me/6285847382181" target="_blank">+62 858-4738-2181</a></p>
+                         <p>Alamat: SMK Ketintang Surabaya, Jl. Ketintang 147–151</p>
+                    </div>
+                    <div>
+                         <h4>Media Sosial & Promosi</h4>
+                         <p>Ikuti keseruan <em>behind the scene</em> pembuatan dan promo terbaru kami di TikTok & Instagram Reels!</p>
+                    </div>
+               </div>
+               <div class="copyright">© 2026 Mie Pedas Srepet — Teknik Komputer dan Jaringan, SMK Ketintang Surabaya.</div>
+          </footer>
+
+          <script>
+               // Mobile Menu Toggle
+               const menuToggle = document.getElementById("menuToggle");
+               const navMenu = document.getElementById("navMenu");
+               menuToggle.addEventListener("click", () => {
+                    navMenu.classList.toggle("open");
+               });
+
+               // Order State
+               let selectedBase = { name: "Mie Pedas Srepet Original", price: 12000 };
+               let selectedLevel = "Level 2 (Nagih)";
+               let selectedToppings = [];
+               let qty = 1;
+
+               function formatRupiah(num) {
+                    return "Rp " + num.toLocaleString("id-ID");
+               }
+
+               function updateSummary() {
+                    document.getElementById("sumBase").textContent = selectedBase.name;
+                    document.getElementById("sumLevel").textContent = selectedLevel;
+                    document.getElementById("sumQty").textContent = qty;
+
+                    const toppingNames = selectedToppings.map((t) => t.name);
+                    document.getElementById("sumToppings").textContent = toppingNames.length > 0 ? toppingNames.join(", ") : "Tidak ada";
+
+                    const toppingCost = selectedToppings.reduce((sum, t) => sum + t.price, 0);
+                    const total = (selectedBase.price + toppingCost) * qty;
+                    document.getElementById("sumTotal").textContent = formatRupiah(total);
+               }
+
+               function selectBase(el, name, price) {
+                    el.parentElement.querySelectorAll(".option-item").forEach((item) => item.classList.remove("active"));
+                    el.classList.add("active");
+                    selectedBase = { name, price };
+                    updateSummary();
+               }
+
+               function selectLevel(el, levelName) {
+                    document
+                         .getElementById("levelGrid")
+                         .querySelectorAll(".option-item")
+                         .forEach((item) => item.classList.remove("active"));
+                    el.classList.add("active");
+                    selectedLevel = levelName;
+                    updateSummary();
+               }
+
+               function toggleTopping(el, name, price) {
+                    el.classList.toggle("active");
+                    const idx = selectedToppings.findIndex((t) => t.name === name);
+                    if (idx > -1) {
+                         selectedToppings.splice(idx, 1);
+                    } else {
+                         selectedToppings.push({ name, price });
+                    }
+                    updateSummary();
+               }
+
+               function changeQty(delta) {
+                    qty = Math.max(1, qty + delta);
+                    updateSummary();
+               }
+
+               function orderViaWA() {
+                    const custName = document.getElementById("custName").value.trim() || "Pelanggan";
+                    const custNote = document.getElementById("custNote").value.trim() || "-";
+                    const toppingText = selectedToppings.length > 0 ? selectedToppings.map((t) => t.name).join(", ") : "Tanpa topping tambahan";
+                    const totalText = document.getElementById("sumTotal").textContent;
+
+                    const message =
+                         `Halo *Mie Pedas Srepet*! Saya mau pesan:\n\n` +
+                         `• *Nama:* ${custName}\n` +
+                         `• *Menu:* ${selectedBase.name}\n` +
+                         `• *Level:* ${selectedLevel}\n` +
+                         `• *Topping:* ${toppingText}\n` +
+                         `• *Jumlah:* ${qty} porsi\n` +
+                         `• *Lokasi / Catatan:* ${custNote}\n\n` +
+                         `*Total Estimasi:* ${totalText}\nTerima kasih!`;
+
+                    const phone = "6285847382181";
+                    window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`, "_blank");
+               }
+          </script>
+     </body>
+</html>
